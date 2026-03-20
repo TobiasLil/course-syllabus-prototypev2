@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course Syllabus Prototype v4</title>
+  <title>Course Syllabus Prototype v5.1</title>
   <style>
     :root{
       --bg:#f8f6f3;
       --panel:#ffffff;
-      --panel-soft:#fcfaf8;
-      --line:#ddd5cc;
+      --soft:#fcfaf8;
+      --line:#e3ddd6;
       --text:#1f2937;
       --muted:#667085;
       --accent:#b31b34;
@@ -18,159 +18,145 @@
       --ok:#2f6b3f;
       --warn:#8a6414;
       --info:#3559a8;
-      --shadow:0 10px 30px rgba(0,0,0,.05);
-      --sidebar-width:340px;
+      --neutral:#9aa3b2;
+      --shadow:0 10px 24px rgba(0,0,0,.045);
+      --sidebar-width:320px;
     }
     *{box-sizing:border-box}
     html,body{height:100%}
-    body{
-      margin:0;background:var(--bg);color:var(--text);
-      font-family:"Open Sans", Arial, Helvetica, sans-serif;line-height:1.5;
-    }
-    h1,h2,h3,h4,h5,h6,.nav-title,.brand,.step-label{
-      font-family:Futura, "Trebuchet MS", Arial, Helvetica, sans-serif;
-    }
-    .app{min-height:100vh;display:grid;grid-template-columns:var(--sidebar-width) 1fr;}
-    aside{
-      background:#fbfaf8;border-right:1px solid var(--line);
-      padding:24px 18px 22px;position:sticky;top:0;height:100vh;overflow:auto;
-    }
-    .brand{
-      font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-      color:var(--accent);margin-bottom:14px;
-    }
-    .course-mini,.card{
-      background:var(--panel);border:1px solid var(--line);border-radius:18px;
-      box-shadow:var(--shadow);
-    }
-    .course-mini{padding:16px;margin-bottom:18px}
-    .course-mini h1{font-size:18px;line-height:1.35;margin:0 0 8px}
-    .course-mini p{margin:5px 0;font-size:13px;color:var(--muted)}
-    .nav-title{
-      font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
-      color:var(--muted);margin:18px 8px 10px;
-    }
-    .nav-item{
-      display:grid;grid-template-columns:4px 1fr auto;align-items:center;gap:12px;
-      padding:10px 12px 10px 0;border-radius:12px;cursor:pointer;margin-bottom:6px;
-    }
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Open Sans", Arial, Helvetica, sans-serif;line-height:1.5}
+    h1,h2,h3,h4,h5,h6,.nav-title,.brand,.step-label{font-family:Futura, "Trebuchet MS", Arial, Helvetica, sans-serif}
+    .app{min-height:100vh;display:grid;grid-template-columns:var(--sidebar-width) 1fr}
+    aside{background:#fbfaf8;border-right:1px solid var(--line);padding:22px 16px 22px;position:sticky;top:0;height:100vh;overflow:auto}
+    .brand{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:12px}
+    .course-mini,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+    .course-mini{padding:15px;margin-bottom:16px}
+    .course-mini h1{font-size:17px;line-height:1.35;margin:0 0 6px}
+    .course-mini p{margin:4px 0;font-size:12.5px;color:var(--muted)}
+    .nav-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 8px 8px}
+    .nav-item{display:grid;grid-template-columns:4px 1fr auto;align-items:center;gap:10px;padding:9px 10px 9px 0;border-radius:12px;cursor:pointer;margin-bottom:4px}
     .nav-item:hover{background:#f5f2ef}
-    .nav-item .active-line{
-      width:4px;height:34px;border-radius:99px;background:transparent;margin-left:8px;
-    }
+    .nav-item .active-line{width:4px;height:34px;border-radius:99px;background:transparent;margin-left:8px}
     .nav-item.active .active-line{background:var(--accent)}
-    .nav-item .name{font-size:14px;font-weight:600;line-height:1.35;padding-right:8px;}
-    .dot{
-      width:10px;height:10px;border-radius:50%;display:inline-block;
-      box-shadow:0 0 0 2px rgba(255,255,255,.9);
+    .nav-item .name{font-size:13.5px;font-weight:600;line-height:1.3;padding-right:6px}
+    .nav-item.supporting .name{color:#788190}
+    .nav-status{
+      min-width:88px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:7px;
+      font-size:11px;
+      font-weight:700;
+      color:#4b5563;
+      white-space:nowrap;
     }
-    .ready{background:var(--ok)}
-    .review{background:#d29019}
-    .draft{background:var(--info)}
-    .decision{background:var(--accent)}
+    .nav-status .dot-mini{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      display:inline-block;
+      flex:0 0 auto;
+    }
+    .status-ready .dot-mini{background:var(--ok)}
+    .status-review .dot-mini{background:var(--warn)}
+    .status-pending .dot-mini{background:var(--info)}
+    .status-support .dot-mini{background:var(--neutral)}
+
+    .status-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      font-size:11px;
+      font-weight:700;
+      color:#4b5563;
+      white-space:nowrap;
+    }
+    .status-chip .dot-mini{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      display:inline-block;
+      flex:0 0 auto;
+    }
+    .status-chip.ready .dot-mini{background:var(--ok)}
+    .status-chip.review .dot-mini{background:var(--warn)}
+    .status-chip.pending .dot-mini{background:var(--info)}
+    .status-chip.separate .dot-mini{background:var(--neutral)}
     main{padding:18px 24px 36px}
-    .topbar{
-      background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
-      padding:16px 18px 14px;display:grid;grid-template-columns:1fr auto;gap:14px 20px;margin-bottom:18px;
-    }
+    .topbar{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px 14px;display:grid;grid-template-columns:1fr auto;gap:14px 20px;margin-bottom:18px}
     .top-left h2{margin:0 0 4px;font-size:24px;line-height:1.2}
     .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px;margin-bottom:10px}
     .progress-wrap{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
     .progress-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
     .progress-bar{height:8px;background:#efe9e3;border-radius:999px;overflow:hidden}
-    .progress-fill{width:76%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:999px}
+    .progress-fill{width:72%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:999px}
     .progress-value{font-size:12px;font-weight:700;color:var(--accent)}
     .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:start;justify-content:flex-end}
-    button{
-      border:1px solid var(--line);background:#fff;color:var(--text);border-radius:12px;padding:10px 14px;
-      font:600 14px "Open Sans", Arial, sans-serif;cursor:pointer;
-    }
+    button{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:12px;padding:10px 14px;font:600 14px "Open Sans", Arial, sans-serif;cursor:pointer}
     button.primary{background:var(--accent-soft);color:var(--accent-dark);border-color:#e7c2ca}
     button.secondary{background:#fcfaf8}
     .view{display:none}
     .view.active{display:block}
-    .page-intro{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:950px}
+    .page-intro{margin:0 0 14px;font-size:14px;color:var(--muted);max-width:920px}
     .grid{display:grid;gap:16px}
-    .cols-2{grid-template-columns:1.15fr .85fr}
-    .cols-3{grid-template-columns:repeat(3,1fr)}
+    .cols-2{grid-template-columns:1.1fr .9fr}
+    .review-layout{display:grid;grid-template-columns:1fr 1fr .92fr;gap:16px}
+    .decision-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
     .card{padding:18px}
-    .soft{background:var(--panel-soft)}
+    .soft{background:var(--soft)}
     .card h3{margin:0 0 10px;font-size:18px;line-height:1.3}
     .card p{margin:0;color:var(--muted);font-size:14px}
-    .status-kicker{
-      display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
-      color:var(--accent-dark);background:var(--accent-soft);padding:5px 8px;border-radius:999px;margin-bottom:10px;
-    }
-    .stat{
-      margin:8px 0 2px;font-size:30px;font-weight:700;color:var(--accent-dark);
-      font-family:Futura, "Trebuchet MS", Arial, Helvetica, sans-serif;
-    }
-    .overview-header{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
-    .summary-list,.activity-list,.section-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-    .summary-item,.activity-item,.section-row,.comment-card,.change-row,.decision-row{
-      border:1px solid var(--line);border-radius:14px;background:#fcfbf9;padding:13px 14px;
-    }
-    .summary-item,.activity-item .top,.section-row,.decision-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-    .summary-item strong,.activity-item strong,.section-row strong,.decision-row strong{font-size:14px}
-    .summary-item small,.activity-item small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
-    .section-row span,.decision-row span{font-size:13px;color:var(--muted)}
-    .status-pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#344054;white-space:nowrap}
-    .step-flow{
-      display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px
-    }
-    .step{
-      border:1px solid var(--line);border-radius:14px;background:#fcfbf9;padding:12px 10px;min-height:86px;
-    }
-    .step-label{
-      font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;font-weight:700;
-    }
+    .status-kicker{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-dark);background:var(--accent-soft);padding:5px 8px;border-radius:999px;margin-bottom:10px}
+    .summary-list,.activity-list,.compact-list,.comment-stream,.change-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    .summary-item,.activity-item,.compact-row,.comment-card,.change-row{border:1px solid var(--line);border-radius:14px;background:#fdfcfb;padding:13px 14px}
+    .summary-item,.activity-item .top,.compact-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .summary-item strong,.activity-item strong,.compact-row strong{font-size:14px}
+    .summary-item small,.activity-item small,.compact-row small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+    .step-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .step{border:1px solid var(--line);border-radius:14px;background:#fcfbf9;padding:12px 10px;min-height:82px}
+    .step-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;font-weight:700}
     .step strong{display:block;font-size:14px;line-height:1.3;margin-bottom:4px}
     .step small{color:var(--muted);font-size:12px}
     .step.current{border-color:#e7c2ca;background:#fff7f8}
+    .section-minilist{display:grid;gap:10px}
+    .section-mini{border:1px solid var(--line);border-radius:14px;background:#fdfcfb;padding:13px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .section-mini strong{display:block;font-size:14px;margin-bottom:4px}
+    .section-mini span{font-size:13px;color:var(--muted)}
+    .status-pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#344054;white-space:nowrap}
     .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .field{display:flex;flex-direction:column;gap:8px}
     .full{grid-column:1/-1}
     label{font-size:13px;color:#344054;font-weight:700}
-    input,textarea{
-      width:100%;border:1px solid var(--line);border-radius:12px;background:#fcfbf9;color:var(--text);
-      font:14px/1.5 "Open Sans", Arial, sans-serif;padding:12px 13px;
-    }
+    input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fcfbf9;color:var(--text);font:14px/1.5 "Open Sans", Arial, sans-serif;padding:12px 13px}
     textarea{min-height:150px;resize:vertical}
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .subsection{
-      border:1px solid var(--line);border-radius:16px;background:#fcfbf9;padding:16px;margin-bottom:14px;
-    }
+    .subsection{border:1px solid var(--line);border-radius:16px;background:#fcfbf9;padding:16px;margin-bottom:14px}
     .subsection h4{margin:0 0 12px;font-size:16px}
-    .helper,.callout{
-      margin-top:16px;border:1px solid #e8dfd5;background:#faf6f1;border-radius:14px;padding:14px 15px;
-    }
-    .helper h4,.callout h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-    .helper p,.callout p{margin:0;font-size:13px;color:var(--muted)}
+    .callout{margin-top:16px;border:1px solid #ece4db;background:#faf6f1;border-radius:14px;padding:14px 15px}
     .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-    .review-layout{display:grid;grid-template-columns:1fr 1fr .92fr;gap:16px}
-    .comment-stream{display:grid;gap:12px;margin-top:12px}
     .comment-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin-bottom:6px}
     .comment-name{font-weight:700;color:var(--accent-dark)}
     .comment-role{text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:var(--accent)}
     .comment-card p{color:var(--text);font-size:14px;margin:0}
-    .decision-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
-    .change-list{display:grid;gap:10px;margin-top:12px}
     .change-row strong{display:block;margin-bottom:4px}
     .change-row p{margin:0;color:var(--muted);font-size:13px}
     .checkpoint{border:1px solid #e7c2ca;background:linear-gradient(180deg,#fff,#fcf7f8)}
-    .footer-note{
-      margin-top:18px;padding:14px 15px;border-radius:14px;border:1px solid var(--line);
-      background:#fbf7f2;color:#4b5563;font-size:14px;
-    }
-    .toast{
-      position:fixed;right:24px;bottom:24px;max-width:380px;background:#231f20;color:#fff;
-      padding:14px 16px;border-radius:14px;box-shadow:var(--shadow);display:none;z-index:1000;font-size:14px;line-height:1.45;
-    }
+    .module-table{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+    .module-head,.module-row{display:grid;grid-template-columns:1fr 2fr 0.8fr 1fr 1fr 0.8fr;gap:12px;align-items:center}
+    .module-head{background:#f7f3ee;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+    .module-row{padding:13px 14px}
+    .module-row + .module-row{border-top:1px solid var(--line)}
+    .module-row strong{display:block;font-size:14px}
+    .module-row span{font-size:13px;color:var(--muted)}
+    .footer-note{margin-top:18px;padding:14px 15px;border-radius:14px;border:1px solid var(--line);background:#fbf7f2;color:#4b5563;font-size:14px}
+    .toast{position:fixed;right:24px;bottom:24px;max-width:380px;background:#231f20;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:var(--shadow);display:none;z-index:1000;font-size:14px;line-height:1.45}
     .toast.show{display:block}
     @media (max-width:1200px){
       .app{grid-template-columns:1fr}
       aside{position:relative;height:auto}
-      .overview-header,.cols-2,.cols-3,.review-layout,.form-grid,.two-col,.decision-layout,.step-flow{grid-template-columns:1fr}
+      .cols-2,.form-grid,.two-col,.review-layout,.decision-layout,.step-flow{grid-template-columns:1fr}
+      .module-head,.module-row{grid-template-columns:1fr}
       .topbar{grid-template-columns:1fr}
       .actions{justify-content:flex-start}
       main{padding:18px}
@@ -183,24 +169,29 @@
       <div class="brand">Course syllabus workflow</div>
       <div class="course-mini">
         <h1>JR102S - Administrative Law</h1>
-        <p>Draft version 4</p>
+        <p>Draft version 5.4</p>
         <p>Valid from: Autumn 2026</p>
         <p>Last edited by: Anna Andersson</p>
       </div>
 
-      <div class="nav-title">Sections</div>
-      <div class="nav-item active" data-view="dashboard"><div class="active-line"></div><div class="name">Dashboard</div><span class="dot draft"></span></div>
-      <div class="nav-item" data-view="basic"><div class="active-line"></div><div class="name">Basic information</div><span class="dot ready"></span></div>
-      <div class="nav-item" data-view="entry"><div class="active-line"></div><div class="name">Entry requirements and level</div><span class="dot ready"></span></div>
-      <div class="nav-item" data-view="content"><div class="active-line"></div><div class="name">Content</div><span class="dot review"></span></div>
-      <div class="nav-item" data-view="outcomes"><div class="active-line"></div><div class="name">Learning outcomes</div><span class="dot review"></span></div>
-      <div class="nav-item" data-view="teaching"><div class="active-line"></div><div class="name">Teaching and learning activities</div><span class="dot ready"></span></div>
-      <div class="nav-item" data-view="assessment"><div class="active-line"></div><div class="name">Assessment</div><span class="dot ready"></span></div>
-      <div class="nav-item" data-view="final"><div class="active-line"></div><div class="name">Final sections</div><span class="dot ready"></span></div>
-      <div class="nav-item" data-view="review"><div class="active-line"></div><div class="name">Review</div><span class="dot draft"></span></div>
-      <div class="nav-item" data-view="decision"><div class="active-line"></div><div class="name">Decision package</div><span class="dot decision"></span></div>
-      <div class="nav-item" data-view="committee"><div class="active-line"></div><div class="name">Course committee decision</div><span class="dot draft"></span></div>
-      <div class="nav-item" data-view="summary"><div class="active-line"></div><div class="name">Publish to Ladok</div><span class="dot draft"></span></div>
+      <div class="nav-title">Main workflow</div>
+      <div class="nav-item active" data-view="dashboard"><div class="active-line"></div><div class="name">Dashboard</div><div class="nav-status status-pending"><span class="dot-mini"></span><span>Pending</span></div></div>
+      <div class="nav-item" data-view="basic"><div class="active-line"></div><div class="name">Basic info</div><div class="nav-status status-ready"><span class="dot-mini"></span><span>Ready</span></div></div>
+      <div class="nav-item" data-view="entry"><div class="active-line"></div><div class="name">Entry requirements</div><div class="nav-status status-ready"><span class="dot-mini"></span><span>Ready</span></div></div>
+      <div class="nav-item" data-view="content"><div class="active-line"></div><div class="name">Content</div><div class="nav-status status-review"><span class="dot-mini"></span><span>Review</span></div></div>
+      <div class="nav-item" data-view="outcomes"><div class="active-line"></div><div class="name">Learning outcomes</div><div class="nav-status status-review"><span class="dot-mini"></span><span>Review</span></div></div>
+      <div class="nav-item" data-view="teaching"><div class="active-line"></div><div class="name">Teaching activities</div><div class="nav-status status-ready"><span class="dot-mini"></span><span>Ready</span></div></div>
+      <div class="nav-item" data-view="assessment"><div class="active-line"></div><div class="name">Assessment</div><div class="nav-status status-ready"><span class="dot-mini"></span><span>Ready</span></div></div>
+      <div class="nav-item" data-view="literature"><div class="active-line"></div><div class="name">Course literature</div><div class="nav-status status-ready"><span class="dot-mini"></span><span>Ready</span></div></div>
+      <div class="nav-item" data-view="final"><div class="active-line"></div><div class="name">Final sections</div><div class="nav-status status-ready"><span class="dot-mini"></span><span>Ready</span></div></div>
+      <div class="nav-item" data-view="review"><div class="active-line"></div><div class="name">Review</div><div class="nav-status status-review"><span class="dot-mini"></span><span>Review</span></div></div>
+      <div class="nav-item" data-view="decision"><div class="active-line"></div><div class="name">Decision package</div><div class="nav-status status-pending"><span class="dot-mini"></span><span>Pending</span></div></div>
+      <div class="nav-item" data-view="committee"><div class="active-line"></div><div class="name">Committee decision</div><div class="nav-status status-pending"><span class="dot-mini"></span><span>Pending</span></div></div>
+      <div class="nav-item" data-view="summary"><div class="active-line"></div><div class="name">Publish to Ladok</div><div class="nav-status status-pending"><span class="dot-mini"></span><span>Pending</span></div></div>
+
+      <div class="nav-title">Supporting administration</div>
+      <div class="nav-item supporting" data-view="modules"><div class="active-line"></div><div class="name">Modules</div><div class="nav-status status-support"><span class="dot-mini"></span><span>Separate</span></div></div>
+      <div class="nav-item supporting" data-view="moduleedit"><div class="active-line"></div><div class="name">Edit module</div><div class="nav-status status-support"><span class="dot-mini"></span><span>Separate</span></div></div>
     </aside>
 
     <main>
@@ -208,337 +199,105 @@
         <div class="top-left">
           <h2 id="pageTitle">Course syllabus: JR102S - Administrative Law</h2>
           <div class="meta">
-            <span>Draft version 4</span>
+            <span>Draft version 5.4</span>
             <span>Valid from: Autumn 2026</span>
-            <span>Status: Awaiting decision package</span>
+            <span>Status: Awaiting review completion</span>
           </div>
           <div class="progress-wrap">
             <div class="progress-label">Progress</div>
             <div class="progress-bar"><div class="progress-fill"></div></div>
-            <div class="progress-value">76%</div>
+            <div class="progress-value">72%</div>
           </div>
         </div>
         <div class="actions">
-          <button class="secondary" data-toast="Compare view is a placeholder in version 4.">Compare</button>
-          <button class="secondary" data-toast="Share function is a placeholder in version 4.">Share</button>
-          <button class="secondary" data-toast="Comments panel is a placeholder in version 4.">Comments</button>
-          <button class="primary" data-toast="This draft has been moved to internal review (placeholder).">Send to review</button>
+          <button class="secondary" data-toast="Compare view is a placeholder in version 5.4.">Compare</button>
+          <button class="secondary" data-toast="Share function is a placeholder in version 5.4.">Share</button>
+          <button class="secondary" data-toast="Comments panel is a placeholder in version 5.4.">Comments</button>
+          <button class="primary" data-toast="This draft has been moved to review (placeholder).">Send to review</button>
         </div>
       </div>
 
       <section class="view active" id="dashboard">
-        <div class="overview-header">
+        <p class="page-intro">A compact dashboard focused on status, progress, recent activity and the next recommended step.</p>
+        <div class="grid cols-2">
           <div class="card">
-            <div class="status-kicker">Workflow</div>
-            <h3>Drafting, decision and publication workspace</h3>
-            <p>This version includes the formal step required before Ladok publication: a decision package for the course committee. The application now supports a clearer path from draft to internal review, decision preparation, committee decision and controlled publication.</p>
-            <div class="step-flow">
-              <div class="step"><div class="step-label">Step 1</div><strong>Draft</strong><small>Section-based editing and updates</small></div>
-              <div class="step"><div class="step-label">Step 2</div><strong>Internal review</strong><small>Comments and revision loop</small></div>
-              <div class="step current"><div class="step-label">Step 3</div><strong>Decision package</strong><small>Generate committee-ready version</small></div>
-              <div class="step"><div class="step-label">Step 4</div><strong>Committee decision</strong><small>Approve or return for revision</small></div>
-              <div class="step"><div class="step-label">Step 5</div><strong>Approved version</strong><small>Locked decision snapshot</small></div>
-              <div class="step"><div class="step-label">Step 6</div><strong>Publish to Ladok</strong><small>Controlled final publication</small></div>
+            <div class="status-kicker">Next action</div>
+            <h3>Resolve review comments and prepare the decision package</h3>
+            <p>The current draft is close to the committee-ready stage. The next step is to complete the internal review and generate the decision version before the course committee meeting.</p>
+            <div class="toolbar">
+              <button data-go="review">Open review</button>
+              <button class="primary" data-go="decision">Open decision package</button>
             </div>
           </div>
-
           <div class="card soft">
-            <h3>Administrative overview</h3>
-            <ul class="summary-list">
-              <li class="summary-item"><div><strong>Decision-making body</strong><small>Course Committee</small></div></li>
-              <li class="summary-item"><div><strong>Previous approved version</strong><small>Valid from 2025-09-01</small></div></li>
-              <li class="summary-item"><div><strong>Decision package status</strong><small>Not generated</small></div></li>
-              <li class="summary-item"><div><strong>Ladok publication</strong><small>Blocked until committee approval</small></div></li>
-            </ul>
+            <div class="status-kicker">Workflow overview</div>
+            <div class="step-flow">
+              <div class="step"><div class="step-label">Step 1</div><strong>Draft</strong><small>Section-based editing</small></div>
+              <div class="step"><div class="step-label">Step 2</div><strong>Review</strong><small>Comments and revisions</small></div>
+              <div class="step current"><div class="step-label">Step 3</div><strong>Decision package</strong><small>Export committee version</small></div>
+              <div class="step"><div class="step-label">Step 4</div><strong>Publish</strong><small>After committee approval</small></div>
+            </div>
           </div>
-        </div>
-
-        <div class="grid cols-3">
-          <div class="card"><h3>Sections completed</h3><div class="stat">6 / 8</div><p>Most content sections are ready. Final review remains before the decision package is prepared.</p></div>
-          <div class="card"><h3>Open comments</h3><div class="stat">4</div><p>Comments still need to be resolved before the draft is marked ready for committee decision.</p></div>
-          <div class="card"><h3>Decision readiness</h3><div class="stat">Pending</div><p>The decision package and formal committee step are now part of the application workflow.</p></div>
         </div>
 
         <div class="grid cols-2" style="margin-top:16px;">
           <div class="card">
-            <h3>Section status</h3>
-            <div class="section-list">
-              <div class="section-row"><div><strong>Basic information</strong><span>Core metadata and decision details</span></div><div class="status-pill"><span class="dot ready"></span>Ready</div></div>
-              <div class="section-row"><div><strong>Content</strong><span>Main course content in Swedish and English</span></div><div class="status-pill"><span class="dot review"></span>Needs review</div></div>
-              <div class="section-row"><div><strong>Learning outcomes</strong><span>Structured by outcome categories</span></div><div class="status-pill"><span class="dot review"></span>Needs review</div></div>
-              <div class="section-row"><div><strong>Decision package</strong><span>Committee-ready export and change overview</span></div><div class="status-pill"><span class="dot decision"></span>Pending</div></div>
-              <div class="section-row"><div><strong>Course committee decision</strong><span>Formal approval checkpoint</span></div><div class="status-pill"><span class="dot draft"></span>Not started</div></div>
-            </div>
-          </div>
-
-          <div class="card">
             <h3>Recent activity</h3>
             <div class="activity-list">
-              <div class="activity-item"><div class="top"><div><strong>Anna Andersson updated the Content section</strong><small>Editor • Today, 10:42</small></div><span class="dot review"></span></div></div>
-              <div class="activity-item"><div class="top"><div><strong>Lars Nilsson added a review comment</strong><small>Coordinator • Today, 09:18</small></div><span class="dot draft"></span></div></div>
-              <div class="activity-item"><div class="top"><div><strong>Decision package step added to workflow</strong><small>System update • Today, 08:51</small></div><span class="dot decision"></span></div></div>
-              <div class="activity-item"><div class="top"><div><strong>Draft version 4 was created</strong><small>System event • Yesterday, 14:03</small></div><span class="dot draft"></span></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="basic">
-        <p class="page-intro">Edit the core course information before moving on to the content sections.</p>
-        <div class="card">
-          <h3>Editing view: Basic information</h3>
-          <div class="form-grid">
-            <div class="field"><label>Swedish title</label><input value="Förvaltningsrätt"></div>
-            <div class="field"><label>English title</label><input value="Administrative Law"></div>
-            <div class="field"><label>Course code</label><input value="JR102S"></div>
-            <div class="field"><label>Credits</label><input value="30"></div>
-            <div class="field"><label>Language of instruction</label><input value="Swedish"></div>
-            <div class="field"><label>Decision-making body</label><input value="Course Committee"></div>
-            <div class="field"><label>Previous approved version</label><input value="Valid from 2025-09-01"></div>
-            <div class="field"><label>Proposed valid from</label><input value="2026-09-01"></div>
-          </div>
-          <div class="helper"><h4>Guidance</h4><p>This section now includes decision-related metadata needed before publication back to Ladok.</p></div>
-          <div class="toolbar">
-            <button data-toast="Draft saved (placeholder).">Save draft</button>
-            <button data-toast="Version history is a placeholder in version 4.">History</button>
-            <button data-go="dashboard">Back</button>
-            <button class="primary" data-go="entry">Next section</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="entry">
-        <p class="page-intro">Define entry requirements, academic level and progression information.</p>
-        <div class="card">
-          <h3>Editing view: Entry requirements and level</h3>
-          <div class="form-grid">
-            <div class="field full"><label>Entry requirements (Swedish)</label><textarea>Grundläggande behörighet för högskolestudier.</textarea></div>
-            <div class="field full"><label>Entry requirements (English)</label><textarea>General entry requirements for university studies.</textarea></div>
-            <div class="field"><label>Prior studies</label><input value="No prior university studies required"></div>
-            <div class="field"><label>Level</label><input value="First cycle"></div>
-          </div>
-          <div class="toolbar">
-            <button data-toast="Draft saved (placeholder).">Save draft</button>
-            <button data-go="basic">Back</button>
-            <button class="primary" data-go="content">Next section</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="content">
-        <p class="page-intro">Describe the main course content. Swedish and English are displayed side by side in equally sized panels.</p>
-        <div class="card">
-          <h3>Editing view: Content</h3>
-          <div class="two-col">
-            <div class="field"><label>Content (Swedish)</label><textarea>The course consists of four course units: legal method and the legal system, administrative procedure, labour law, and project work. The section describes the main themes, subject areas and focus of the course.</textarea></div>
-            <div class="field"><label>Content (English)</label><textarea>The course consists of four course units: legal method and the legal system, administrative procedure, labour law, and project work. This section describes the main themes, subject areas and overall focus of the course.</textarea></div>
-          </div>
-          <div class="helper"><h4>Guidance</h4><p>Changes made here should later be visible in the decision package compared with the previous approved version.</p></div>
-          <div class="toolbar">
-            <button data-toast="Draft saved (placeholder).">Save draft</button>
-            <button data-toast="Published comparison is a placeholder in version 4.">Compare with published version</button>
-            <button data-go="entry">Back</button>
-            <button class="primary" data-go="outcomes">Next section</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="outcomes">
-        <p class="page-intro">Organise intended learning outcomes in a clear structure that supports writing, comparison and review.</p>
-        <div class="card">
-          <h3>Editing view: Learning outcomes</h3>
-          <div class="subsection">
-            <h4>Knowledge and understanding</h4>
-            <div class="two-col">
-              <div class="field"><label>Swedish</label><textarea>Students should demonstrate knowledge of the legal system and the central principles of administrative law.</textarea></div>
-              <div class="field"><label>English</label><textarea>Students should demonstrate knowledge of the legal system and the central principles of administrative law.</textarea></div>
-            </div>
-          </div>
-          <div class="subsection">
-            <h4>Skills and abilities</h4>
-            <div class="two-col">
-              <div class="field"><label>Swedish</label><textarea>Students should demonstrate the ability to identify, analyse and discuss legal issues independently.</textarea></div>
-              <div class="field"><label>English</label><textarea>Students should demonstrate the ability to identify, analyse and discuss legal issues independently.</textarea></div>
-            </div>
-          </div>
-          <div class="toolbar">
-            <button data-toast="Draft saved (placeholder).">Save draft</button>
-            <button data-go="content">Back</button>
-            <button class="primary" data-go="teaching">Next section</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="teaching">
-        <p class="page-intro">Describe how the course is delivered and how teaching activities are organised.</p>
-        <div class="card">
-          <h3>Editing view: Teaching and learning activities</h3>
-          <div class="two-col">
-            <div class="field"><label>Teaching and learning activities (Swedish)</label><textarea>Teaching is delivered online in real time according to schedule and consists of lectures and group exercises.</textarea></div>
-            <div class="field"><label>Teaching and learning activities (English)</label><textarea>Teaching is delivered online in real time according to schedule and consists of lectures and group exercises.</textarea></div>
-          </div>
-          <div class="toolbar">
-            <button data-toast="Draft saved (placeholder).">Save draft</button>
-            <button data-go="outcomes">Back</button>
-            <button class="primary" data-go="assessment">Next section</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="assessment">
-        <p class="page-intro">List assessment methods clearly and provide structured information on examination and reassessment.</p>
-        <div class="card">
-          <h3>Editing view: Assessment</h3>
-          <div class="two-col">
-            <div class="field"><label>Assessment (Swedish)</label><textarea>Assessment consists of a written assignment, a take-home examination and an independent written project. Reassessment opportunities are provided in accordance with current regulations.</textarea></div>
-            <div class="field"><label>Assessment (English)</label><textarea>Assessment consists of a written assignment, a take-home examination and an independent written project. Reassessment opportunities are provided in accordance with current regulations.</textarea></div>
-          </div>
-          <div class="toolbar">
-            <button data-toast="Draft saved (placeholder).">Save draft</button>
-            <button data-go="teaching">Back</button>
-            <button class="primary" data-go="final">Next section</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="final">
-        <p class="page-intro">This view combines final supporting sections while still feeling complete.</p>
-        <div class="card">
-          <h3>Editing view: Final sections</h3>
-          <div class="subsection">
-            <h4>Course evaluation</h4>
-            <div class="two-col">
-              <div class="field"><label>Swedish</label><textarea>The university gives students the opportunity to provide feedback on the course through a course evaluation.</textarea></div>
-              <div class="field"><label>English</label><textarea>The university gives students the opportunity to provide feedback on the course through a course evaluation.</textarea></div>
-            </div>
-          </div>
-          <div class="toolbar">
-            <button data-toast="Draft saved (placeholder).">Save draft</button>
-            <button data-go="assessment">Back</button>
-            <button class="primary" data-go="review">Go to review</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="review">
-        <p class="page-intro">Reviewers compare the current published version with the proposed draft and add comments before the decision package is prepared.</p>
-        <div class="review-layout">
-          <div class="card">
-            <h3>Current published version</h3>
-            <div class="callout"><p>The course consists of four course units and provides an introduction to legal method, administrative procedure, labour law and project work.</p></div>
-          </div>
-          <div class="card">
-            <h3>Proposed version</h3>
-            <div class="callout"><p>The course consists of four course units and provides an expanded introduction to legal method, administrative procedure, labour law and project-based analysis.</p></div>
-          </div>
-          <div class="card">
-            <h3>Comments</h3>
-            <div class="comment-stream">
-              <div class="comment-card"><div class="comment-meta"><span class="comment-name">Lars Nilsson</span><span class="comment-role">Coordinator</span><span>Today, 09:18</span></div><p>Please clarify whether the English text fully matches the Swedish version.</p></div>
-              <div class="comment-card"><div class="comment-meta"><span class="comment-name">Emma Berg</span><span class="comment-role">Committee</span><span>Today, 10:03</span></div><p>Good overall structure. The final sentence in the proposed version could be made more precise.</p></div>
-            </div>
-            <div class="toolbar">
-              <button data-toast="New comment added (placeholder).">Add comment</button>
-              <button data-go="dashboard">Return to draft</button>
-              <button class="primary" data-go="decision">Prepare decision package</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="decision">
-        <p class="page-intro">Create a formal committee-ready version of the syllabus before any changes can be published to Ladok.</p>
-        <div class="decision-layout">
-          <div class="card">
-            <div class="status-kicker">Decision package</div>
-            <h3>Committee-ready version</h3>
-            <p>This step freezes a decision version of the draft and prepares an exportable file for the course committee. The package should make the changes from the previous approved syllabus visible.</p>
-
-            <div class="change-list">
-              <div class="change-row"><strong>Content updated</strong><p>Expanded wording in the main content description and clearer description of project work.</p></div>
-              <div class="change-row"><strong>Learning outcomes revised</strong><p>Clarified outcome wording in knowledge and skills categories.</p></div>
-              <div class="change-row"><strong>Assessment wording adjusted</strong><p>More explicit wording on reassessment opportunities.</p></div>
-            </div>
-
-            <div class="helper">
-              <h4>Decision note</h4>
-              <p>The exported decision version should be treated as a locked snapshot of the text presented to the course committee.</p>
-            </div>
-
-            <div class="toolbar">
-              <button data-toast="Decision package generated (placeholder).">Generate decision version</button>
-              <button data-toast="PDF export is a placeholder in version 4.">Export as PDF</button>
-              <button data-toast="Word export is a placeholder in version 4.">Export as Word</button>
-              <button class="primary" data-go="committee">Mark as ready for course committee decision</button>
-            </div>
-          </div>
-
-          <div class="card soft">
-            <h3>Change visibility</h3>
-            <p>The committee version should show changes compared with the previously approved syllabus. In a future working version this could be handled through tracked changes, visual highlights, or a structured change summary attached to the export.</p>
-
-            <div class="decision-row" style="margin-top:14px;"><div><strong>Previous approved version</strong><span>Valid from 2025-09-01</span></div><span class="dot ready"></span></div>
-            <div class="decision-row" style="margin-top:10px;"><div><strong>Current decision version</strong><span>Draft version 4 snapshot</span></div><span class="dot decision"></span></div>
-            <div class="decision-row" style="margin-top:10px;"><div><strong>Decision status</strong><span>Ready for committee preparation</span></div><span class="dot draft"></span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="committee">
-        <p class="page-intro">This page represents the formal committee step before the syllabus can become an approved version and later be published to Ladok.</p>
-        <div class="grid cols-2">
-          <div class="card">
-            <div class="status-kicker">Course committee decision</div>
-            <h3>Decision outcome</h3>
-            <p>Once the decision package has been reviewed, the committee can approve the syllabus, return it for revision, or withdraw the proposal.</p>
-
-            <div class="decision-row" style="margin-top:14px;"><div><strong>Decision package</strong><span>Generated and ready for meeting</span></div><span class="dot decision"></span></div>
-            <div class="decision-row" style="margin-top:10px;"><div><strong>Committee meeting date</strong><span>2026-04-22</span></div><span class="dot draft"></span></div>
-            <div class="decision-row" style="margin-top:10px;"><div><strong>Decision recorded</strong><span>Not yet recorded</span></div><span class="dot draft"></span></div>
-
-            <div class="toolbar">
-              <button data-toast="Returned for revision (placeholder).">Return for revision</button>
-              <button data-toast="Decision recorded as withdrawn (placeholder).">Withdraw proposal</button>
-              <button class="primary" data-go="summary">Approve and continue</button>
-            </div>
-          </div>
-
-          <div class="card soft">
-            <h3>What happens after approval</h3>
-            <p>After committee approval, the approved version can be treated as the formal basis for controlled publication to Ladok. Until that decision exists, publication remains blocked.</p>
-            <div class="footer-note">This step ensures that the application reflects the formal governance process around course syllabus approval before any update is entered into Ladok.</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="view" id="summary">
-        <p class="page-intro">This page acts as the final checkpoint before publication back to Ladok, after course committee approval has been recorded.</p>
-        <div class="grid cols-2">
-          <div class="card checkpoint">
-            <div class="status-kicker">Publish checkpoint</div>
-            <h3>Publish to Ladok</h3>
-            <ul class="summary-list">
-              <li class="summary-item"><div><strong>Course</strong><small>JR102S - Administrative Law</small></div></li>
-              <li class="summary-item"><div><strong>Decision status</strong><small>Approved by course committee</small></div></li>
-              <li class="summary-item"><div><strong>Decision version</strong><small>Locked snapshot created</small></div></li>
-              <li class="summary-item"><div><strong>Decision package exports</strong><small>PDF / Word placeholders available</small></div></li>
-              <li class="summary-item"><div><strong>Ready for Ladok publication</strong><small>Yes - authorised action required</small></div></li>
-            </ul>
-            <div class="toolbar">
-              <button data-toast="Decision PDF preview is a placeholder in version 4.">Preview decision PDF</button>
-              <button data-toast="Word export is a placeholder in version 4.">Preview Word export</button>
-              <button class="primary" data-toast="Publication to Ladok is a placeholder in version 4.">Publish to Ladok</button>
+              <div class="activity-item"><div class="top"><div><strong>Anna Andersson updated the Content section</strong><small>Editor • Today, 10:42</small></div><span class="status-chip review"><span class="dot-mini"></span><span>Review</span></span></div></div>
+              <div class="activity-item"><div class="top"><div><strong>Lars Nilsson added a review comment</strong><small>Coordinator • Today, 09:18</small></div><span class="status-chip pending"><span class="dot-mini"></span><span>Pending</span></span></div></div>
+              <div class="activity-item"><div class="top"><div><strong>Course literature was revised</strong><small>Editor • Yesterday, 16:05</small></div><span class="status-chip ready"><span class="dot-mini"></span><span>Ready</span></span></div></div>
             </div>
           </div>
 
           <div class="card">
-            <h3>Publication overview</h3>
-            <p>The final publication step now clearly depends on the formal committee decision. This makes the workflow closer to the real governance process and separates drafting, committee approval and Ladok publication.</p>
-            <div class="helper"><h4>Administrative check</h4><p>Authorised publisher not yet assigned. Publication remains a controlled action even after committee approval.</p></div>
-            <div class="footer-note">Ladok remains the official source of truth. This prototype now also reflects the formal course committee decision step before publication.</div>
+            <h3>Compact status</h3>
+            <div class="section-minilist">
+              <div class="section-mini"><div><strong>Current review status</strong><span>Open comments remain before the decision package can be finalised.</span></div><span class="status-chip review"><span class="dot-mini"></span><span>Review</span></span></div>
+              <div class="section-mini"><div><strong>Decision package</strong><span>Not yet generated.</span></div><span class="status-chip pending"><span class="dot-mini"></span><span>Pending</span></span></div>
+              <div class="section-mini"><div><strong>Committee decision</strong><span>No formal decision recorded yet.</span></div><span class="status-chip pending"><span class="dot-mini"></span><span>Pending</span></span></div>
+            </div>
           </div>
         </div>
       </section>
+
+      <section class="view" id="basic"><p class="page-intro">Edit the core course information before moving on to the content sections.</p><div class="card"><h3>Editing view: Basic information</h3><div class="form-grid"><div class="field"><label>Swedish title</label><input value="Förvaltningsrätt"></div><div class="field"><label>English title</label><input value="Administrative Law"></div><div class="field"><label>Course code</label><input value="JR102S"></div><div class="field"><label>Credits</label><input value="30"></div><div class="field"><label>Language of instruction</label><input value="Swedish"></div><div class="field"><label>Decision-making body</label><input value="Course Committee"></div></div><div class="toolbar"><button data-toast="Draft saved (placeholder).">Save draft</button><button data-toast="History is a placeholder in version 5.4.">History</button><button data-go="dashboard">Back</button><button class="primary" data-go="entry">Next section</button></div></div></section>
+
+      <section class="view" id="entry"><p class="page-intro">Define entry requirements, academic level and progression information.</p><div class="card"><h3>Editing view: Entry requirements</h3><div class="form-grid"><div class="field full"><label>Entry requirements (Swedish)</label><textarea>Grundläggande behörighet för högskolestudier.</textarea></div><div class="field full"><label>Entry requirements (English)</label><textarea>General entry requirements for university studies.</textarea></div><div class="field"><label>Prior studies</label><input value="No prior university studies required"></div><div class="field"><label>Level</label><input value="First cycle"></div></div><div class="toolbar"><button data-toast="Draft saved (placeholder).">Save draft</button><button data-go="basic">Back</button><button class="primary" data-go="content">Next section</button></div></div></section>
+
+      <section class="view" id="content"><p class="page-intro">Describe the main course content. Swedish and English are displayed side by side in equally sized panels.</p><div class="card"><h3>Editing view: Content</h3><div class="two-col"><div class="field"><label>Content (Swedish)</label><textarea>The course consists of four course units: legal method and the legal system, administrative procedure, labour law, and project work. The section describes the main themes, subject areas and focus of the course.</textarea></div><div class="field"><label>Content (English)</label><textarea>The course consists of four course units: legal method and the legal system, administrative procedure, labour law, and project work. This section describes the main themes, subject areas and overall focus of the course.</textarea></div></div><div class="toolbar"><button data-toast="Draft saved (placeholder).">Save draft</button><button data-toast="Published comparison is a placeholder in version 5.4.">Compare with published version</button><button data-go="entry">Back</button><button class="primary" data-go="outcomes">Next section</button></div></div></section>
+
+      <section class="view" id="outcomes"><p class="page-intro">Organise intended learning outcomes in a clear structure that supports writing, comparison and review.</p><div class="card"><h3>Editing view: Learning outcomes</h3><div class="subsection"><h4>Knowledge and understanding</h4><div class="two-col"><div class="field"><label>Swedish</label><textarea>Students should demonstrate knowledge of the legal system and the central principles of administrative law.</textarea></div><div class="field"><label>English</label><textarea>Students should demonstrate knowledge of the legal system and the central principles of administrative law.</textarea></div></div></div><div class="subsection"><h4>Skills and abilities</h4><div class="two-col"><div class="field"><label>Swedish</label><textarea>Students should demonstrate the ability to identify, analyse and discuss legal issues independently.</textarea></div><div class="field"><label>English</label><textarea>Students should demonstrate the ability to identify, analyse and discuss legal issues independently.</textarea></div></div></div><div class="toolbar"><button data-toast="Draft saved (placeholder).">Save draft</button><button data-go="content">Back</button><button class="primary" data-go="teaching">Next section</button></div></div></section>
+
+      <section class="view" id="teaching"><p class="page-intro">Describe how the course is delivered and how teaching activities are organised.</p><div class="card"><h3>Editing view: Teaching activities</h3><div class="two-col"><div class="field"><label>Teaching activities (Swedish)</label><textarea>Teaching is delivered online in real time according to schedule and consists of lectures and group exercises.</textarea></div><div class="field"><label>Teaching activities (English)</label><textarea>Teaching is delivered online in real time according to schedule and consists of lectures and group exercises.</textarea></div></div><div class="toolbar"><button data-toast="Draft saved (placeholder).">Save draft</button><button data-go="outcomes">Back</button><button class="primary" data-go="assessment">Next section</button></div></div></section>
+
+      <section class="view" id="assessment"><p class="page-intro">List assessment methods clearly and provide structured information on examination and reassessment.</p><div class="card"><h3>Editing view: Assessment</h3><div class="two-col"><div class="field"><label>Assessment (Swedish)</label><textarea>Assessment consists of a written assignment, a take-home examination and an independent written project. Reassessment opportunities are provided in accordance with current regulations.</textarea></div><div class="field"><label>Assessment (English)</label><textarea>Assessment consists of a written assignment, a take-home examination and an independent written project. Reassessment opportunities are provided in accordance with current regulations.</textarea></div></div><div class="toolbar"><button data-toast="Draft saved (placeholder).">Save draft</button><button data-go="teaching">Back</button><button class="primary" data-go="literature">Next section</button></div></div></section>
+
+      <section class="view" id="literature"><p class="page-intro">A simple standalone course literature page with Swedish and English text side by side.</p><div class="card"><h3>Course literature</h3><div class="two-col"><div class="field"><label>Swedish</label><textarea>Delkurs 1: Introduktion till juridiken
+Munthe, C. et al. (2023). Juridikens grunder.
+Ytterligare material kan tillkomma.
+
+Gemensam litteratur:
+Lagar, rättsfall och artiklar enligt lärarens anvisningar.</textarea></div><div class="field"><label>English</label><textarea>Module 1: Introduction to law
+Selected introductory legal reading.
+Additional material may be added.
+
+Shared literature:
+Legislation, case law and articles according to the teacher's instructions.</textarea></div></div><div class="toolbar"><button data-toast="Draft saved (placeholder).">Save draft</button><button data-toast="History is a placeholder in version 5.4.">History</button><button data-go="assessment">Back</button><button class="primary" data-go="final">Next section</button></div></div></section>
+
+      <section class="view" id="final"><p class="page-intro">This view combines the remaining supporting sections while keeping the workflow compact.</p><div class="card"><h3>Editing view: Final sections</h3><div class="subsection"><h4>Course evaluation</h4><div class="two-col"><div class="field"><label>Swedish</label><textarea>The university gives students the opportunity to provide feedback on the course through a course evaluation.</textarea></div><div class="field"><label>English</label><textarea>The university gives students the opportunity to provide feedback on the course through a course evaluation.</textarea></div></div></div><div class="toolbar"><button data-toast="Draft saved (placeholder).">Save draft</button><button data-go="literature">Back</button><button class="primary" data-go="review">Go to review</button></div></div></section>
+
+      <section class="view" id="review"><p class="page-intro">Review focuses on comparison and comments before the decision package is generated.</p><div class="review-layout"><div class="card"><h3>Current published version</h3><div class="callout"><p>The course consists of four course units and provides an introduction to legal method, administrative procedure, labour law and project work.</p></div></div><div class="card"><h3>Proposed version</h3><div class="callout"><p>The course consists of four course units and provides an expanded introduction to legal method, administrative procedure, labour law and project-based analysis.</p></div></div><div class="card"><h3>Comments</h3><div class="comment-stream"><div class="comment-card"><div class="comment-meta"><span class="comment-name">Lars Nilsson</span><span class="comment-role">Coordinator</span><span>Today, 09:18</span></div><p>Please clarify whether the English text fully matches the Swedish version.</p></div><div class="comment-card"><div class="comment-meta"><span class="comment-name">Emma Berg</span><span class="comment-role">Committee</span><span>Today, 10:03</span></div><p>Good overall structure. The final sentence in the proposed version could be made more precise.</p></div></div><div class="toolbar"><button data-toast="New comment added (placeholder).">Add comment</button><button data-go="dashboard">Return to draft</button><button class="primary" data-go="decision">Prepare decision package</button></div></div></div></section>
+
+      <section class="view" id="decision"><p class="page-intro">Create a formal committee-ready version of the syllabus before any changes can be published to Ladok.</p><div class="decision-layout"><div class="card"><div class="status-kicker">Decision package</div><h3>Committee-ready version</h3><p>This step freezes a decision version of the draft and prepares an exportable file for the course committee.</p><div class="change-list"><div class="change-row"><strong>Content updated</strong><p>Expanded wording in the main content description and clearer description of project work.</p></div><div class="change-row"><strong>Course literature revised</strong><p>Updated literature text in Swedish and English.</p></div><div class="change-row"><strong>Assessment wording adjusted</strong><p>More explicit wording on reassessment opportunities.</p></div></div><div class="toolbar"><button data-toast="Decision package generated (placeholder).">Generate decision version</button><button data-toast="PDF export is a placeholder in version 5.4.">Export as PDF</button><button data-toast="Word export is a placeholder in version 5.4.">Export as Word</button><button class="primary" data-go="committee">Mark as ready for committee decision</button></div></div><div class="card soft"><h3>Decision summary</h3><p>The package highlights changes from the previous approved version and creates a locked snapshot for the committee process.</p><div class="compact-list" style="margin-top:14px;"><div class="compact-row"><div><strong>Previous approved version</strong><small>Valid from 2025-09-01</small></div><span class="status-chip ready"><span class="dot-mini"></span><span>Ready</span></span></div><div class="compact-row"><div><strong>Current decision version</strong><small>Draft version 5.4 snapshot</small></div><span class="status-chip pending"><span class="dot-mini"></span><span>Pending</span></span></div><div class="compact-row"><div><strong>Export formats</strong><small>PDF and Word placeholders available</small></div><span class="status-chip pending"><span class="dot-mini"></span><span>Pending</span></span></div></div></div></div></section>
+
+      <section class="view" id="committee"><p class="page-intro">This page represents the formal course committee step before the syllabus can be published to Ladok.</p><div class="grid cols-2"><div class="card"><div class="status-kicker">Course committee decision</div><h3>Decision outcome</h3><p>Once the decision package has been reviewed, the committee can approve the syllabus, return it for revision, or withdraw the proposal.</p><div class="compact-list" style="margin-top:14px;"><div class="compact-row"><div><strong>Decision package</strong><small>Generated and ready for meeting</small></div><span class="status-chip pending"><span class="dot-mini"></span><span>Pending</span></span></div><div class="compact-row"><div><strong>Committee meeting date</strong><small>2026-04-22</small></div><span class="status-chip pending"><span class="dot-mini"></span><span>Pending</span></span></div></div><div class="toolbar"><button data-toast="Returned for revision (placeholder).">Return for revision</button><button data-toast="Decision recorded as withdrawn (placeholder).">Withdraw proposal</button><button class="primary" data-go="summary">Approve and continue</button></div></div><div class="card soft"><h3>After approval</h3><p>After committee approval, the approved version becomes the basis for controlled publication to Ladok. Publication remains blocked until that decision exists.</p></div></div></section>
+
+      <section class="view" id="summary"><p class="page-intro">The final checkpoint before publication back to Ladok, after committee approval has been recorded.</p><div class="grid cols-2"><div class="card checkpoint"><div class="status-kicker">Publish checkpoint</div><h3>Publish to Ladok</h3><ul class="summary-list"><li class="summary-item"><div><strong>Course</strong><small>JR102S - Administrative Law</small></div></li><li class="summary-item"><div><strong>Decision status</strong><small>Approved by course committee</small></div></li><li class="summary-item"><div><strong>Decision version</strong><small>Locked snapshot created</small></div></li><li class="summary-item"><div><strong>Ready for Ladok publication</strong><small>Yes - authorised action required</small></div></li></ul><div class="toolbar"><button data-toast="Decision PDF preview is a placeholder in version 5.4.">Preview decision PDF</button><button data-toast="Word export is a placeholder in version 5.4.">Preview Word export</button><button class="primary" data-toast="Publication to Ladok is a placeholder in version 5.4.">Publish to Ladok</button></div></div><div class="card"><h3>Publication overview</h3><p>The final publication step depends on the formal committee decision and remains a controlled action by an authorised user.</p><div class="footer-note">Ladok remains the official source of truth. This prototype reflects drafting, review, decision preparation, committee approval and controlled publication.</div></div></div></section>
+
+      <section class="view" id="modules"><p class="page-intro">A separate supporting administration view for modules. This section is not linked to the syllabus workflow or course literature.</p><div class="card"><h3>Modules</h3><div class="module-table"><div class="module-head"><div>Code</div><div>Title</div><div>Credits</div><div>Grading scale</div><div>Title required</div><div>Action</div></div><div class="module-row"><div><strong>J001</strong><span>Valid from 2025-09-01</span></div><div><strong>Legal method and the legal system</strong><span>Swedish and English title available</span></div><div><strong>7.5</strong><span>credits</span></div><div><strong>Pass/Fail</strong><span>Standard scale</span></div><div><strong>Yes</strong><span>Title required</span></div><div><button data-go="moduleedit">Edit</button></div></div><div class="module-row"><div><strong>J002</strong><span>Valid from 2025-09-01</span></div><div><strong>Administrative procedure</strong><span>Swedish and English title available</span></div><div><strong>7.5</strong><span>credits</span></div><div><strong>Pass/Fail</strong><span>Standard scale</span></div><div><strong>Yes</strong><span>Title required</span></div><div><button data-go="moduleedit">Edit</button></div></div></div><div class="toolbar"><button data-toast="New module added (placeholder).">Add module</button><button data-go="dashboard">Back to dashboard</button></div></div></section>
+
+      <section class="view" id="moduleedit"><p class="page-intro">A standalone edit page for module data. This view is intentionally separate from the course syllabus workflow.</p><div class="card"><h3>Edit module</h3><div class="form-grid"><div class="field"><label>Module code</label><input value="J001"></div><div class="field"><label>Valid from</label><input value="2025-09-01"></div><div class="field"><label>Swedish title</label><input value="Juridisk metod och rättssystemet"></div><div class="field"><label>English title</label><input value="Legal method and the legal system"></div><div class="field"><label>Credits</label><input value="7.5"></div><div class="field"><label>Grading scale</label><input value="Pass/Fail"></div><div class="field"><label>Title required</label><input value="Yes"></div><div class="field"><label>Status</label><input value="Active"></div></div><div class="toolbar"><button data-toast="Module saved (placeholder).">Save draft</button><button data-go="modules">Back to modules</button></div></div></section>
     </main>
   </div>
 
@@ -548,16 +307,19 @@
     const titleMap = {
       dashboard: 'Course syllabus: JR102S - Administrative Law',
       basic: 'Editing view: Basic information',
-      entry: 'Editing view: Entry requirements and level',
+      entry: 'Editing view: Entry requirements',
       content: 'Editing view: Content',
       outcomes: 'Editing view: Learning outcomes',
-      teaching: 'Editing view: Teaching and learning activities',
+      teaching: 'Editing view: Teaching activities',
       assessment: 'Editing view: Assessment',
+      literature: 'Course literature',
       final: 'Editing view: Final sections',
-      review: 'Review and comments',
+      review: 'Review',
       decision: 'Decision package',
-      committee: 'Course committee decision',
-      summary: 'Publish to Ladok'
+      committee: 'Committee decision',
+      summary: 'Publish to Ladok',
+      modules: 'Modules',
+      moduleedit: 'Edit module'
     };
 
     function showView(viewId){
@@ -580,14 +342,12 @@
 
     const toast = document.getElementById('toast');
     let toastTimer = null;
-
     function showToast(message){
       toast.innerHTML = String(message).replace(/\n/g, '<br>');
       toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
-
     document.querySelectorAll('[data-toast]').forEach(btn => {
       btn.addEventListener('click', () => showToast(btn.dataset.toast));
     });
